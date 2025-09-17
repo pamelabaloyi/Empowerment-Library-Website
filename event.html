@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Book Release Calendar</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="hero">
+            <div class="logo">
+                <a href="index.html"><img src="Images/EMP.png" alt=""></a>
+            </div>
+
+            <div class="searchbar-header">
+                <input type="text" id="searchBar" placeholder="Search book by title, author, or year..." />
+            </div>
+
+        
+            <nav>
+                <div class="navlinks">
+                    <ul class="nav-menu">
+                        <li style="padding: 15px;"><a class="nav-item" href="book.html">Books</a></li>
+                        <li style="padding: 15px;"><a class="nav-item" href="event.html">Events</a></li>
+                        <li style="padding: 15px;"><a class="nav-item" href="librarycontact.html">Contact</a></li>
+                        <li style="padding: 15px;"><a class="nav-item" href="join.html">Log Out <i class="fa fa-sign-in" aria-hidden="true"></i></a></li>
+                    </ul>
+                </div>
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </nav>
+        </div>
+
+    </header>
+    <section class="eventbanner">
+      <section class="calendar-container">
+            <div class="calendar-header">
+              <button onclick="prevMonth()"><i class="fas fa-chevron-left"></i></button>
+                <h2 id="monthYear"></h2>
+              <button onclick="nextMonth()"><i class="fas fa-chevron-right"></i></button>
+            </div>
+
+            <div class="calendar-grid" id="calendarDays"></div>
+
+          <div class="event-info" id="eventInfo"></div>
+      </section>
+    </section>
+
+     <section class="trusted-partners">
+        <h2>Our Trusted Partners</h2>
+        <div class="partner-logos">
+            <div class="partner-item">
+                <a href="https://www.sanlam.co.za/Pages/default.aspx" target="_blank"><img src="Images/SANLAM-removebg-preview.png" alt="SANLARM"></a>
+                <p>SANLAM</p>
+            </div>
+            <div class="partner-item">
+                <a href="https://www.phalaphalawildlife.co.za/" target="_blank"><img src="Images/PHALAPHALA_WILDLIFE-removebg-preview.png" alt="PHALA PHALA"></a>
+                <p>PHALA PHALA</p>
+            </div>
+            <div class="partner-item">
+                <a href="https://www.capitecbank.co.za/personal/insure/life-cover/?gad_source=1&gad_campaignid=21475709723&gbraid=0AAAAAC2kqe9rKz8gKDfx6r_YTt6aRAvoY&gclid=Cj0KCQjwuvrBBhDcARIsAKRrkjfFxZ4oAMj080nLlwl2RNd3NogM0sUfeua_a4Tc3I2zIPqneoZGaEYaAnDYEALw_wcB" target="_blank"><img src="Images/CAPITEC-removebg-preview.png" alt="Departmet Of Education"></a>
+                <p>CAPITEC</p>
+            </div>
+            <div class="partner-item">
+                <a href="https://www.discovery.co.za/" target="_blank"><img src="Images/DISCOVERY_BANK-removebg-preview.png" alt="DISCOVERY"></a>
+                <p>DISCOVERY</p>
+            </div>
+
+             <div class="partner-item">
+                <a href="https://www.education.gov.za/" target="_blank"><img src="Images/RSA-Basic-Education-LOGO-removebg-preview.png" alt="Departmet Of Education"></a>
+                <p>Departmet Of Education</p>
+            </div>
+
+             <div class="partner-item">
+                 <a href="https://www.motsepefoundation.org/" target="_blank"><img src="Images/MOTSEPE_FOUNDATION_LOGO-removebg-preview.png" alt="MOTSEPE FOUNDATION"></a>
+                <p>MOTSEPE FOUNDATION</p>
+            </div>
+             <div class="partner-item">
+                <a href="https://www.mercedes-benz.co.za/#" target="_blank"><img src="Images/MERCEDES_BENZ-removebg-preview.png" alt="Departmet Of Education"></a>
+                <p>MERCESDES BENZ</p>
+            </div>
+
+             <div class="partner-item">
+               <a href="https://www.iie.ac.za/" target="_blank"><img src="Images/IIE_LOGO-removebg-preview.png" alt="Departmet Of Education"></a>
+                <p>IIE</p>
+            </div>
+
+             <div class="partner-item">
+                 <a href="https://www.oldmutual.co.za/personal/solutions/?ds_rl=1271875&ds_rl=1272599&gad_source=1&gad_campaignid=2034182398&gbraid=0AAAAACvZh0X5rBzUton0C9ViCr2HehcZe&gclid=Cj0KCQjwuvrBBhDcARIsAKRrkjdZLpg1sqZ6STGN4dNG8J2v6wpS3p08IcanlfgxQAWwHo8OvmSxaKMaAuIOEALw_wcB&gclsrc=aw.ds" target="_blank"><img src="Images/OLD_MUTUAL-removebg-preview.png" alt="OLD MUTUAL"></a>
+                <p>OLD MUTUAL</p>
+            </div>
+             <div class="partner-item">
+                <a href="https://www.tymebank.co.za/" target="_blank"><img src="Images/TYMEBANK-removebg-preview.png" alt="TYMEBAK"></a>
+                <p>TYMEBANK</p>
+            </div>
+
+             <div class="partner-item">
+                <a href="https://www.standardbank.co.za/southafrica/personal/products-and-services/grow-your-money/savings-and-investment/our-accounts/puresave-savings-account?cid=WPS_BCmgC&gad_source=1&gad_campaignid=18957342688&gbraid=0AAAAApEgRgLDSoytlkaFfSAxT2htLBvso&gclid=Cj0KCQjwuvrBBhDcARIsAKRrkjcUc7mHz9zgYZMCNmGc5mjDWOdjrYSze2CB2blnTygb-BGOtinyI1caAmC0EALw_wcB&gclsrc=aw.ds" target="_blank"><img src="Images/STANDARD BANK.png" alt="STANDARD BAK"></a>
+                <p>STANDARD BANK</p>
+            </div>
+
+             <div class="partner-item">
+                <a href="https://www.rosebankcollege.co.za/qualifications/iie-postgraduate-certificate-in-education-in-senior-phase-and-further-education-and-training-teaching-online/?gad_source=1&gad_campaignid=22435771870&gbraid=0AAAAADfhXFGwhd2RM1YMlVlMJwyjNznfJ&gclid=Cj0KCQjwuvrBBhDcARIsAKRrkjcmfTwlYq08lYO0S8NcawlAIgNjHLfAHMTcntOxXsZhGku8w1ojrD8aAi6cEALw_wcB" target="_blank"><img src="Images/ROSEBAK LOGO.png" alt="ROSEBANK COLLAGE"></a>
+                <p>ROSEBANK COLLAGE</p>
+            </div>
+
+            
+            
+        </div>
+        </section>
+     <footer class="footer">
+            <div class="footer-container">
+        
+            <section class="footer-about">
+            <h3>About Online Library</h3>
+            <p>
+                We provide 24/7 access to a world of knowledge — from eBooks and academic journals to interactive learning and community discussions.
+                Our mission is to empower readers, researchers, and students everywhere.
+            </p>
+            </section>
+
+        
+            <section class="footer-links">
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+                <li><a href="join.html">Login</a></li>
+                <li><a href="signup.html">Sign Up</a></li>
+            </ul>
+            </section>
+
+            
+            <section class="footer-resources">
+            <h3>Resources</h3>
+            <ul>
+                <li><a href="#">Academic Journals</a></li>
+                <li><a href="#">Digital Archives</a></li>
+                <li><a href="#">Learning Portals</a></li>
+                <li><a href="#">Librarian Services</a></li>
+                <li><a href="#">Citation Guides</a></li>
+            </ul>
+            </section>
+
+            
+            <section class="footer-newsletter">
+            <h3>Stay Connected</h3>
+            <p>Subscribe to our newsletter to get the latest updates, book releases, and educational tips.</p>
+            <form class="newsletter-form" aria-label="Newsletter Signup">
+                <input type="email" placeholder="Enter your email" aria-label="Email address" required />
+                <button type="submit">Subscribe</button>
+            </form>
+            <div class="social-icons" aria-label="Social Media">
+                <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            </div>
+            </section>
+        </div>
+
+       
+        <div class="footer-bottom">
+            <p>&copy; 2025 Online Library. All rights reserved. |
+            <a href="#">Privacy Policy</a> |
+            <a href="#">Terms of Use</a>
+            </p>
+        </div>
+
+    </footer>
+
+  <script>
+    const calendarDays = document.getElementById("calendarDays");
+    const monthYear = document.getElementById("monthYear");
+    const eventInfo = document.getElementById("eventInfo");
+
+    let currentDate = new Date();
+
+    const events = {
+      '2025-06-15': '📘 <strong>"Voices of Change"</strong> - A powerful anthology of African youth stories.',
+      '2025-06-24': '📗 <strong>"Adolf hitler"</strong> - Celebrating stories of bold true leadership.',
+      '2025-06-26': '📗 <strong>"Women Who Lead"</strong> - Celebrating stories of bold female leadership.',
+      '2025-07-03': '📙 <strong>"Mathetical Literacy Guide"</strong> - Launching new tools for online learning.',
+      '2025-07-26': '📗 <strong>"I WRITE WHAT I LIKE"</strong> - Celebrating stories of bold female leadership.',
+      '2025-07-30': '📙 <strong>"Digital Literacy Guide"</strong> - Launching new tools for online learning.'
+    };
+
+    const daysOfWeek = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+
+    function renderCalendar() {
+      const year = currentDate.getFullYear();
+      const month = currentDate.getMonth();
+
+      const firstDay = new Date(year, month, 1).getDay();
+      const lastDate = new Date(year, month + 1, 0).getDate();
+
+      calendarDays.innerHTML = "";
+      monthYear.textContent = `${currentDate.toLocaleString('default', { month: 'long' })} ${year}`;
+
+     
+      daysOfWeek.forEach(day => {
+        const div = document.createElement('div');
+        div.textContent = day;
+        div.className = "day";
+        calendarDays.appendChild(div);
+      });
+
+      for (let i = 0; i < firstDay; i++) {
+        const empty = document.createElement('div');
+        calendarDays.appendChild(empty);
+      }
+
+     
+      for (let i = 1; i <= lastDate; i++) {
+        const date = document.createElement('div');
+        const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(i).padStart(2, '0')}`;
+        date.textContent = i;
+        date.className = "date";
+
+        if (events[dateStr]) {
+          date.classList.add('event-date');
+          date.setAttribute('data-event', events[dateStr]);
+        }
+
+        date.addEventListener('click', () => {
+          if (events[dateStr]) {
+            eventInfo.classList.add('active');
+            eventInfo.innerHTML = `<strong>${dateStr}</strong>:<br>${events[dateStr]}`;
+          } else {
+            eventInfo.classList.remove('active');
+            eventInfo.innerHTML = '';
+          }
+        });
+
+        calendarDays.appendChild(date);
+      }
+    }
+
+    function prevMonth() {
+      currentDate.setMonth(currentDate.getMonth() - 1);
+      renderCalendar();
+    }
+
+    function nextMonth() {
+      currentDate.setMonth(currentDate.getMonth() + 1);
+      renderCalendar();
+    }
+
+    renderCalendar();
+  </script>
+</body>
+</html>
